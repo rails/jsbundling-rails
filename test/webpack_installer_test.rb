@@ -73,7 +73,7 @@ class WebpackInstallerTest < ActiveSupport::TestCase
       out, _err = run_installer
 
       File.read("Procfile.dev").tap do |procfile|
-        assert_match "js: pnpm run build -- --watch", procfile
+        assert_match "js: pnpm run build --watch", procfile
       end
 
       assert_match "STUBBED gem install foreman", out
@@ -88,7 +88,7 @@ class WebpackInstallerTest < ActiveSupport::TestCase
 
   private
     def run_installer
-      stub_bins("gem", "yarn", "npm", "pnpm")
+      stub_bins("gem", "bun", "yarn", "npm", "pnpm")
       run_command("bin/rails", "javascript:install:webpack")
     end
 end

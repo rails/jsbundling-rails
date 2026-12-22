@@ -2,7 +2,11 @@ apply "#{__dir__}/../install.rb"
 apply "#{__dir__}/../install_procfile.rb"
 
 say "Install esbuild"
-run Jsbundling::PackageManager.add_command("esbuild", dev: true)
+if Jsbundling::PackageManager.package_manager == :pnpm && `pnpm add --help`.include?("--allow-build")
+  run "pnpm add --allow-build=esbuild --save-dev esbuild"
+else
+  run Jsbundling::PackageManager.add_command("esbuild", dev: true)
+end
 
 say "Add build script"
 build_script = "esbuild app/javascript/*.* --bundle --sourcemap --format=esm --outdir=app/assets/builds --public-path=/assets"
