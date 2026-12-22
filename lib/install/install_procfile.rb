@@ -1,3 +1,6 @@
+require "jsbundling/package_manager"
+Jsbundling::PackageManager.select_for_install
+
 if Rails.root.join("Procfile.dev").exist?
   append_to_file "Procfile.dev", "js: #{Jsbundling::PackageManager.build_command(with_watch:true)}\n"
 else
