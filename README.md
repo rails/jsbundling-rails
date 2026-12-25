@@ -36,6 +36,18 @@ To get started run:
 
 Or, in Rails 7+, you can preconfigure your new application to use a specific bundler with `rails new myapp -j [bun|esbuild|rollup|webpack]`.
 
+### Specifying a package manager
+
+By default, the esbuild, rollup, and webpack installers detect the package manager from its lockfile: `bun.lock`, `pnpm-lock.yaml`, `package-lock.json`, or `yarn.lock`. If there is no lockfile, they use yarn.
+
+To specify the package manager explicitly, pass the `--package-manager` option with `npm`, `pnpm`, or `yarn`:
+
+```
+./bin/rails javascript:install:esbuild --package-manager=npm
+```
+
+The option requires `bin/rails`, as `rake` doesn't accept it, and doesn't apply to `javascript:install:bun`, which always uses Bun.
+
 
 ## FAQ
 

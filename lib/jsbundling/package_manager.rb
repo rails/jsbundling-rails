@@ -35,7 +35,7 @@ module Jsbundling
       detect_from_files(root) || detect_by_executable || :yarn
     end
 
-    def detect_from_files(root)
+    def detect_from_files(root) # :nodoc:
       if root.join("bun.lock").exist? || root.join("bun.lockb").exist? || root.join("bun.config.js").exist?
         :bun
       elsif root.join("pnpm-lock.yaml").exist?
@@ -46,7 +46,6 @@ module Jsbundling
         :yarn
       end
     end
-    private :detect_from_files
 
     def detect_by_executable
       %i[ bun yarn pnpm npm ].each do |exe|
@@ -61,7 +60,7 @@ module Jsbundling
     end
 
     def select_for_install # :nodoc:
-      @package_manager = detect_from_files(project_root) || :yarn
+      @package_manager = specified_package_manager || detect_from_files(project_root) || :yarn
     end
 
     def add_command(package, dev: false)
@@ -91,6 +90,15 @@ module Jsbundling
     end
 
     private
+
+    # Set by the --package-manager option of the install commands.
+    def specified_package_manager
+      name = ENV["JS_PACKAGE_MANAGER"].to_s
+      return if name.empty?
+
+      MANAGERS.keys.find { |manager| manager.to_s == name } ||
+        raise(ArgumentError, "JS_PACKAGE_MANAGER must be one of #{MANAGERS.keys.join(", ")}; got #{name}")
+    end
 
     def project_root
       Pathname(!Rails.root.nil? ? Rails.root : Dir.pwd)

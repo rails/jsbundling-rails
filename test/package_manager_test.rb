@@ -18,6 +18,16 @@ class PackageManagerTest < Minitest::Test
     end
   end
 
+  def test_select_for_install_rejects_unknown_specified_package_manager
+    previous = ENV["JS_PACKAGE_MANAGER"]
+    ENV["JS_PACKAGE_MANAGER"] = "foo"
+
+    error = assert_raises(ArgumentError) { Jsbundling::PackageManager.select_for_install }
+    assert_equal "JS_PACKAGE_MANAGER must be one of bun, pnpm, npm, yarn; got foo", error.message
+  ensure
+    ENV["JS_PACKAGE_MANAGER"] = previous
+  end
+
   private
     def with_bun_on_path
       previous_path = ENV["PATH"]
