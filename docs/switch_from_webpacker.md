@@ -32,6 +32,8 @@ The installation script will:
 - Create `./webpack.config.js`
 - Add the build script to `package.json`
 
+If you are keeping webpack 4, check that `package.json` still specifies webpack 4 and a compatible version of `webpack-cli` after installation. Remove `chunkFormat: "module"` from the `output` section of the generated `webpack.config.js` before running the build. That option is available in webpack 5 only.
+
 ### Move your webpack configuration
 
 If you would like to minimize the diff between Webpacker and jsbundling-rails:
